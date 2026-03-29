@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sumit Rawat — Senior Product Owner & Enterprise Architect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garant:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ecru:#F0EAE0;--ecru-lt:#FAF7F2;
+  --forest:#1C3829;--forest-2:#253F30;
+  --terra:#BF5A30;--terra-lt:#D4784E;
+  --ink:#1E1A16;--muted:#8C7B6E;
+  --border:#DDD4C8;
+  --pad:clamp(1.5rem,7vw,6rem);
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Outfit',sans-serif;background:var(--ecru);color:var(--ink);line-height:1.7;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(240,234,224,0.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);height:60px}
+.nav-logo{font-family:'Cormorant Garant',serif;font-size:1.15rem;font-weight:600;color:var(--forest);text-decoration:none}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-size:0.76rem;font-weight:400;color:var(--muted);text-decoration:none;letter-spacing:0.1em;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:var(--terra)}
+.nav-cta{font-size:0.76rem;font-weight:500;background:var(--forest);color:var(--ecru-lt);padding:0.5rem 1.4rem;text-decoration:none;letter-spacing:0.1em;text-transform:uppercase;transition:background 0.2s}
+.nav-cta:hover{background:var(--terra)}
+
+/* HERO */
+#hero{min-height:100vh;background:var(--forest);display:grid;grid-template-columns:1fr 1fr;align-items:stretch;padding-top:60px}
+.hero-left{padding:clamp(4rem,8vw,7rem) var(--pad);display:flex;flex-direction:column;justify-content:center;border-right:1px solid rgba(255,255,255,0.07)}
+.hero-tag{display:inline-flex;align-items:center;gap:0.6rem;margin-bottom:2.5rem}
+.hero-dot{width:6px;height:6px;border-radius:50%;background:var(--terra)}
+.hero-tag span{font-size:0.73rem;letter-spacing:0.16em;text-transform:uppercase;color:rgba(255,255,255,0.35);font-weight:400}
+h1.hero-name{font-family:'Cormorant Garant',serif;font-size:clamp(3rem,5.5vw,5rem);font-weight:600;line-height:1.05;color:var(--ecru-lt);margin-bottom:0.75rem}
+h1.hero-name em{font-style:italic;color:rgba(240,234,224,0.4)}
+.hero-role{font-size:0.78rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--terra);font-weight:400;margin-bottom:2rem}
+.hero-bio{font-size:0.98rem;color:rgba(240,234,224,0.6);font-weight:300;line-height:1.85;max-width:460px;margin-bottom:3rem}
+.hero-actions{display:flex;gap:0.75rem;flex-wrap:wrap}
+.btn-fill{background:var(--terra);color:#fff;padding:0.75rem 2rem;text-decoration:none;font-size:0.78rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;transition:background 0.2s,transform 0.15s;display:inline-block}
+.btn-fill:hover{background:var(--terra-lt);transform:translateY(-1px)}
+.btn-line{background:transparent;color:rgba(240,234,224,0.6);border:1px solid rgba(240,234,224,0.18);padding:0.75rem 2rem;text-decoration:none;font-size:0.78rem;font-weight:400;letter-spacing:0.1em;text-transform:uppercase;transition:border-color 0.2s,color 0.2s,transform 0.15s;display:inline-block}
+.btn-line:hover{border-color:var(--terra);color:var(--terra);transform:translateY(-1px)}
+.hero-right{padding:clamp(4rem,8vw,7rem) var(--pad);display:flex;flex-direction:column;justify-content:space-between}
+.hero-watermark{font-family:'Cormorant Garant',serif;font-size:clamp(5rem,11vw,10rem);font-weight:700;line-height:0.9;color:rgba(240,234,224,0.04);letter-spacing:-0.04em;user-select:none;align-self:flex-end}
+.hero-stats{display:flex;flex-direction:column;gap:2.5rem}
+.h-stat-num{font-family:'Cormorant Garant',serif;font-size:2.8rem;font-weight:600;color:var(--ecru-lt);line-height:1}
+.h-stat-num span{color:var(--terra)}
+.h-stat-label{font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(240,234,224,0.35);margin-top:0.3rem}
+.h-divider{width:32px;height:1px;background:rgba(240,234,224,0.12)}
+
+/* SECTION SHARED */
+.sec-label{display:flex;align-items:center;gap:0.75rem;margin-bottom:2.5rem}
+.sec-num{font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--terra);letter-spacing:0.1em}
+.sec-txt{font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted)}
+.sec-num-lt{font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:rgba(240,234,224,0.3);letter-spacing:0.1em}
+.sec-txt-lt{font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(240,234,224,0.3)}
+h2.sec-title{font-family:'Cormorant Garant',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:600;line-height:1.1;color:var(--ink)}
+h2.sec-title-lt{font-family:'Cormorant Garant',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:600;line-height:1.1;color:var(--ecru-lt)}
+
+/* SKILLS */
+#skills{background:var(--ecru-lt);padding:clamp(4rem,8vw,7rem) var(--pad)}
+.skills-intro{font-size:1rem;color:#6B5F55;font-weight:300;line-height:1.85;max-width:660px;margin:1.5rem 0 4rem}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:1px;background:var(--border);border:1px solid var(--border)}
+.sk-card{background:var(--ecru-lt);padding:2.5rem 2rem;transition:background 0.25s;position:relative;overflow:hidden}
+.sk-card:hover{background:#fff}
+.sk-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--terra);transform:scaleX(0);transform-origin:left;transition:transform 0.3s ease}
+.sk-card:hover::after{transform:scaleX(1)}
+.sk-n{font-family:'JetBrains Mono',monospace;font-size:0.64rem;color:var(--terra);letter-spacing:0.1em;display:block;margin-bottom:1.5rem}
+.sk-card h3{font-family:'Cormorant Garant',serif;font-size:1.3rem;font-weight:600;color:var(--forest);margin-bottom:0.7rem}
+.sk-card p{font-size:0.84rem;color:#6B5F55;font-weight:300;line-height:1.75;margin-bottom:1.75rem}
+.sk-tags{display:flex;flex-wrap:wrap;gap:0.35rem}
+.tag{font-family:'JetBrains Mono',monospace;font-size:0.66rem;padding:0.2rem 0.6rem;background:var(--ecru);color:var(--ink);border:1px solid var(--border);letter-spacing:0.03em}
+
+/* EXPERIENCE */
+#experience{background:var(--ecru);padding:clamp(4rem,8vw,7rem) var(--pad)}
+.timeline{max-width:800px;position:relative;margin-top:3.5rem}
+.timeline::before{content:'';position:absolute;left:0;top:4px;bottom:0;width:1px;background:var(--border)}
+.tl-item{padding:0 0 3rem 2.5rem;position:relative}
+.tl-dot{position:absolute;left:-4px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--border);border:2px solid var(--ecru)}
+.tl-dot.now{background:var(--terra);border-color:var(--ecru);width:12px;height:12px;left:-6px;top:4px}
+.tl-head{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.25rem}
+.tl-role{font-family:'Cormorant Garant',serif;font-size:1.15rem;font-weight:600;color:var(--forest)}
+.tl-year{font-family:'JetBrains Mono',monospace;font-size:0.66rem;color:var(--terra);background:rgba(191,90,48,0.08);padding:0.2rem 0.6rem;letter-spacing:0.06em;white-space:nowrap}
+.tl-org{font-size:0.74rem;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.8rem}
+.tl-body{font-size:0.86rem;color:#5C5048;font-weight:300;line-height:1.8}
+.tl-body p{margin-bottom:0.5rem}
+.tl-tags{display:flex;flex-wrap:wrap;gap:0.35rem;margin-top:0.85rem}
+.tl-tag{font-family:'JetBrains Mono',monospace;font-size:0.63rem;padding:0.18rem 0.55rem;background:var(--ecru-lt);color:var(--ink);border:1px solid var(--border);letter-spacing:0.03em}
+.tl-tag.now{background:rgba(191,90,48,0.1);color:#8B3D18;border-color:rgba(191,90,48,0.25)}
+.tl-break{margin:0.5rem 0 2.5rem 2.5rem;font-size:0.66rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:1rem}
+.tl-break::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* PROJECTS */
+#projects{background:var(--forest);padding:clamp(4rem,8vw,7rem) var(--pad)}
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:1px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.06);margin-top:3rem}
+.proj-card{background:var(--forest-2);padding:2.5rem 2rem;position:relative;overflow:hidden;transition:background 0.2s}
+.proj-card:hover{background:#2D4E3C}
+.proj-num{font-family:'Cormorant Garant',serif;font-size:4rem;font-weight:700;color:rgba(240,234,224,0.04);position:absolute;top:1rem;right:1.5rem;line-height:1;user-select:none}
+.proj-badge{display:inline-block;font-size:0.66rem;letter-spacing:0.12em;text-transform:uppercase;background:rgba(191,90,48,0.15);color:var(--terra-lt);padding:0.2rem 0.65rem;margin-bottom:1rem}
+.proj-card h3{font-family:'Cormorant Garant',serif;font-size:1.2rem;font-weight:600;color:var(--ecru-lt);line-height:1.3;margin-bottom:0.75rem}
+.proj-card p{font-size:0.83rem;color:rgba(240,234,224,0.48);font-weight:300;line-height:1.75;margin-bottom:1.5rem}
+.proj-tags{display:flex;flex-wrap:wrap;gap:0.35rem}
+.proj-tag{font-family:'JetBrains Mono',monospace;font-size:0.63rem;color:rgba(191,90,48,0.75);border:1px solid rgba(191,90,48,0.2);padding:0.18rem 0.5rem;letter-spacing:0.03em}
+
+/* ABOUT */
+#about{background:var(--ecru-lt);padding:clamp(4rem,8vw,7rem) var(--pad)}
+.about-grid{display:grid;grid-template-columns:3fr 2fr;gap:5rem;margin-top:3rem;align-items:start}
+@media(max-width:860px){.about-grid{grid-template-columns:1fr;gap:3rem}}
+.about-body p{font-size:0.98rem;color:#5C5048;font-weight:300;line-height:1.9;margin-bottom:1.25rem}
+.about-body p strong{color:var(--forest);font-weight:500}
+.pillars{display:flex;flex-direction:column;gap:2rem}
+.pillar{padding-left:1.25rem;border-left:2px solid var(--terra)}
+.pillar h4{font-family:'Cormorant Garant',serif;font-size:1.1rem;font-weight:600;color:var(--forest);margin-bottom:0.4rem}
+.pillar p{font-size:0.83rem;color:var(--muted);font-weight:300;line-height:1.65}
+
+/* CONTACT */
+#contact{background:var(--forest);padding:clamp(4rem,8vw,7rem) var(--pad)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+@media(max-width:720px){.contact-grid{grid-template-columns:1fr;gap:3rem}}
+.contact-left p{font-size:0.98rem;color:rgba(240,234,224,0.55);font-weight:300;line-height:1.85;margin-top:1.5rem;margin-bottom:2.5rem;max-width:400px}
+.c-links{display:flex;flex-direction:column;gap:0.65rem}
+.c-link{display:flex;align-items:center;gap:1rem;text-decoration:none;padding:0.85rem 1.25rem;border:1px solid rgba(255,255,255,0.09);color:rgba(240,234,224,0.7);font-size:0.86rem;font-weight:300;transition:border-color 0.2s,color 0.2s,background 0.2s}
+.c-link:hover{border-color:var(--terra);color:var(--ecru-lt);background:rgba(191,90,48,0.08)}
+.c-icon{width:32px;height:32px;border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;font-size:0.8rem;flex-shrink:0;font-family:'JetBrains Mono',monospace;color:var(--terra)}
+.avail-row{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(240,234,224,0.35);margin-bottom:2rem}
+.avail-dot{width:7px;height:7px;border-radius:50%;background:#5DB87A;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.c-role-title{font-family:'Cormorant Garant',serif;font-size:1.5rem;font-weight:600;color:var(--ecru-lt);margin-bottom:1.75rem;line-height:1.2}
+.c-facts{display:flex;flex-direction:column;gap:1.1rem}
+.c-fact-label{font-size:0.65rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(240,234,224,0.28);display:block}
+.c-fact-val{font-size:0.88rem;color:rgba(240,234,224,0.65);font-weight:300;margin-top:0.15rem}
+
+/* FOOTER */
+footer{background:#141F19;padding:1.5rem var(--pad);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.f-logo{font-family:'Cormorant Garant',serif;font-size:1rem;font-weight:600;color:rgba(240,234,224,0.35)}
+footer span{font-size:0.73rem;color:rgba(240,234,224,0.2);letter-spacing:0.06em}
+
+/* ANIMATIONS */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity 0.6s ease,transform 0.6s ease}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:0.1s}.d2{transition-delay:0.2s}.d3{transition-delay:0.3s}
+
+@media(max-width:760px){
+  #hero{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#hero">Sumit Rawat</a>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Contact</a>
+</nav>
+
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-tag"><div class="hero-dot"></div><span>Maryland, United States · Available</span></div>
+    <h1 class="hero-name">Sumit<br/><em>Rawat</em></h1>
+    <p class="hero-role">Senior Product Owner &amp; Enterprise Architect</p>
+    <p class="hero-bio">20 years leading enterprise products from blank-page requirements to production — across Agentic AI, Databricks, Palantir Foundry, and Kubernetes. I build roadmaps engineering can execute, business cases leadership can fund, and platforms organizations can grow on.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-fill">Get in Touch</a>
+      <a href="#skills" class="btn-line">View My Work</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-watermark">20</div>
+    <div class="hero-stats">
+      <div>
+        <div class="h-stat-num">20<span>+</span></div>
+        <div class="h-stat-label">Years delivering at scale</div>
+      </div>
+      <div class="h-divider"></div>
+      <div>
+        <div class="h-stat-num">9<span>+</span></div>
+        <div class="h-stat-label">Years at Booz Allen Hamilton</div>
+      </div>
+      <div class="h-divider"></div>
+      <div>
+        <div class="h-stat-num">4</div>
+        <div class="h-stat-label">Core product domains</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAREER TIMELINE STRIP -->
+<section id="career-strip">
+<style>
+#career-strip {
+  background: var(--ink);
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+}
+.cs-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.5rem var(--pad) 0;
+}
+.cs-label {
+  font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: rgba(240,234,224,0.25); font-family: 'JetBrains Mono', monospace;
+}
+.cs-hint {
+  font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: rgba(240,234,224,0.2); display: flex; align-items: center; gap: 0.5rem;
+}
+.cs-hint::before { content: '←'; font-size: 0.8rem; }
+.cs-hint::after { content: '→'; font-size: 0.8rem; }
+
+/* scroll track */
+.cs-track-wrap {
+  overflow-x: auto; overflow-y: visible;
+  padding: 2rem 0 2.5rem;
+  cursor: grab;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.cs-track-wrap::-webkit-scrollbar { display: none; }
+.cs-track-wrap.dragging { cursor: grabbing; }
+
+.cs-track {
+  display: flex; align-items: flex-start;
+  gap: 0; min-width: max-content;
+  position: relative;
+  padding: 0 var(--pad);
+}
+
+/* connecting line */
+.cs-track::before {
+  content: '';
+  position: absolute;
+  top: 28px; left: 0; right: 0; height: 1px;
+  background: rgba(240,234,224,0.08);
+  z-index: 0;
+}
+
+.cs-item {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: center;
+  width: 160px; flex-shrink: 0;
+  cursor: pointer;
+  outline: none;
+}
+.cs-item:first-child { padding-left: 0; }
+
+/* dot */
+.cs-dot-wrap {
+  display: flex; align-items: center; justify-content: center;
+  width: 56px; height: 56px;
+  transition: transform 0.2s;
+}
+.cs-item:hover .cs-dot-wrap { transform: scale(1.12); }
+.cs-dot {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: rgba(240,234,224,0.15);
+  border: 1px solid rgba(240,234,224,0.2);
+  transition: background 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+.cs-item.active .cs-dot,
+.cs-item:hover .cs-dot {
+  background: var(--terra);
+  border-color: var(--terra);
+  box-shadow: 0 0 0 5px rgba(191,90,48,0.18);
+}
+.cs-item.highlight .cs-dot {
+  background: var(--terra);
+  border-color: var(--terra-lt);
+  box-shadow: 0 0 0 8px rgba(191,90,48,0.22);
+}
+
+/* label below dot */
+.cs-label-block {
+  text-align: center; padding: 0 8px;
+  margin-top: 0.6rem;
+}
+.cs-year {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem; color: var(--terra);
+  letter-spacing: 0.08em; display: block;
+  margin-bottom: 0.25rem;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+.cs-item:hover .cs-year, .cs-item.active .cs-year { opacity: 1; }
+.cs-company {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.78rem; font-weight: 400;
+  color: rgba(240,234,224,0.45);
+  line-height: 1.3; display: block;
+  transition: color 0.2s;
+}
+.cs-item:hover .cs-company, .cs-item.active .cs-company {
+  color: rgba(240,234,224,0.9);
+}
+.cs-role-sm {
+  font-size: 0.68rem; font-weight: 300;
+  color: rgba(240,234,224,0.25);
+  line-height: 1.3; display: block;
+  margin-top: 0.15rem;
+  transition: color 0.2s;
+}
+.cs-item:hover .cs-role-sm { color: rgba(240,234,224,0.5); }
+
+/* current pill */
+.cs-now {
+  display: inline-block;
+  font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase;
+  background: rgba(191,90,48,0.18); color: var(--terra-lt);
+  padding: 0.1rem 0.5rem; margin-top: 0.35rem;
+}
+
+/* connector lines between dots */
+.cs-connector {
+  position: absolute; top: 28px;
+  height: 1px; background: rgba(240,234,224,0.12);
+  z-index: 0;
+  width: calc(160px - 56px);
+}
+
+/* tooltip popup */
+.cs-tooltip {
+  position: absolute; bottom: calc(100% + 14px); left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  background: var(--forest-2);
+  border: 1px solid rgba(240,234,224,0.1);
+  padding: 0.75rem 1rem;
+  width: 220px;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 10;
+}
+.cs-tooltip::after {
+  content: '';
+  position: absolute; top: 100%; left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: var(--forest-2);
+}
+.cs-item:hover .cs-tooltip {
+  opacity: 1; transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+}
+.cs-tt-company {
+  font-family: 'Cormorant Garant', serif;
+  font-size: 1rem; font-weight: 600;
+  color: var(--ecru-lt); display: block; margin-bottom: 0.2rem;
+}
+.cs-tt-role {
+  font-size: 0.75rem; color: rgba(240,234,224,0.5);
+  font-weight: 300; display: block; margin-bottom: 0.5rem;
+}
+.cs-tt-years {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem; color: var(--terra);
+  letter-spacing: 0.06em;
+}
+.cs-tt-tags {
+  display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.6rem;
+}
+.cs-tt-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem; padding: 0.15rem 0.45rem;
+  background: rgba(240,234,224,0.06); color: rgba(240,234,224,0.45);
+  border: 1px solid rgba(240,234,224,0.1);
+}
+.cs-tt-tag.hot { background: rgba(191,90,48,0.12); color: var(--terra-lt); border-color: rgba(191,90,48,0.2); }
+</style>
+
+<div class="cs-header">
+  <span class="cs-label">Career · 2002 → Present</span>
+  <span class="cs-hint">scroll &amp; click to explore</span>
+</div>
+
+<div class="cs-track-wrap" id="csWrap">
+  <div class="cs-track" id="csTrack">
+
+    <div class="cs-item" data-target="tl-usu" tabindex="0">
+      <div class="cs-dot-wrap"><div class="cs-dot"></div></div>
+      <div class="cs-label-block">
+        <span class="cs-year">2002</span>
+        <span class="cs-company">Utah State Univ.</span>
+        <span class="cs-role-sm">Research Assistant</span>
+      </div>
+      <div class="cs-tooltip">
+        <span class="cs-tt-company">Utah State University</span>
+        <span class="cs-tt-role">Research Assistant</span>
+        <span class="cs-tt-years">Jul 2002 – Oct 2003</span>
+        <div class="cs-tt-tags">
+          <span class="cs-tt-tag hot">Reinforcement Learning</span>
+          <span class="cs-tt-tag hot">AI / ML</span>
+          <span class="cs-tt-tag">S&amp;P 500 Prediction</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-item" data-target="tl-supremesoft" tabindex="0">
+      <div class="cs-dot-wrap"><div class="cs-dot"></div></div>
+      <div class="cs-label-block">
+        <span class="cs-year">2003</span>
+        <span class="cs-company">Supreme Soft</span>
+        <span class="cs-role-sm">.NET Consultant</span>
+      </div>
+      <div class="cs-tooltip">
+        <span class="cs-tt-company">Supreme Soft Inc.</span>
+        <span class="cs-tt-role">.NET Consultant</span>
+        <span class="cs-tt-years">Mar 2003 – Nov 2005</span>
+        <div class="cs-tt-tags">
+          <span class="cs-tt-tag">.NET</span>
+          <span class="cs-tt-tag">Enterprise Consulting</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-item" data-target="tl-emagination" tabindex="0">
+      <div class="cs-dot-wrap"><div class="cs-dot"></div></div>
+      <div class="cs-label-block">
+        <span class="cs-year">2005</span>
+        <span class="cs-company">E.magination</span>
+        <span class="cs-role-sm">SharePoint Engineer</span>
+      </div>
+      <div class="cs-tooltip">
+        <span class="cs-tt-company">E.magination</span>
+        <span class="cs-tt-role">SharePoint Engineer &amp; Software Engineer II</span>
+        <span class="cs-tt-years">Apr 2005 – Oct 2008</span>
+        <div class="cs-tt-tags">
+          <span class="cs-tt-tag">MOSS 2007</span>
+          <span class="cs-tt-tag">visitmaryland.org</span>
+          <span class="cs-tt-tag">AARP</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-item" data-target="tl-aquilent1" tabindex="0">
+      <div class="cs-dot-wrap"><div class="cs-dot"></div></div>
+      <div class="cs-label-block">
+        <span class="cs-year">2008</span>
+        <span class="cs-company">Aquilent</span>
+        <span class="cs-role-sm">Technical Lead</span>
+      </div>
+      <div class="cs-tooltip">
+        <span class="cs-tt-company">Aquilent</span>
+        <span class="cs-tt-role">Technical Lead &amp; SharePoint Architect</span>
+        <span class="cs-tt-years">Oct 2008 – Aug 2012</span>
+        <div class="cs-tt-tags">
+          <span class="cs-tt-tag">SharePoint</span>
+          <span class="cs-tt-tag">C# / .NET</span>
+          <span class="cs-tt-tag">CFTC</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-item" data-target="tl-fti" tabindex="0">
+      <div class="cs-dot-wrap"><div class="cs-dot"></div></div>
+      <div class="cs-label-block">
+        <span class="cs-year">2012</span>
+        <span class="cs-company">FTI Consulting</span>
+        <span class="cs-role-sm">Intranet Architect</span>
+      </div>
+      <div class="cs-tooltip">
+        <span class="cs-tt-company">FTI Consulting</span>
+        <span class="cs-tt-role">Intranet Architect</span>
+        <span class="cs-tt-years">Jul 2012 – Feb 2013</span>
+        <div class="cs-tt-tags">
+          <span class="cs-tt-tag">SharePoint 2010</span>
+          <span class="cs-tt-tag">ADFS</span>
+          <span class="cs-tt-tag">Disaster Recovery</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-item" data-target="tl-ais" tabindex="0">
+      <div class="cs-dot-wrap"><div class="cs-dot"></div></div>
+      <div class="cs-label-block">
+        <span class="cs-year">2013</span>
+        <span class="cs-company">AIS</span>
+        <span class="cs-role-sm">Lead Dev Engineer</span>
+      </div>
+      <div class="cs-tooltip">
+        <span class="cs-tt-company">AIS</span>
+        <span class="cs-tt-role">Lead Software Development Engineer</span>
+        <span class="cs-tt-years">Feb 2013 – Oct 2013</span>
+        <div class="cs-tt-tags">
+          <span class="cs-tt-tag">SharePoint 2013</span>
+          <span class="cs-tt-tag">AngularJS</span>
+          <span class="cs-tt-tag">CSOM/JSOM</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-item" data-target="tl-aquilent2" tabindex="0">
+      <div class="cs-dot-wrap"><div class="cs-dot"></div></div>
+      <div class="cs-label-block">
+        <span class="cs-year">2013</span>
+        <span class="cs-company">Aquilent</span>
+        <span class="cs-role-sm">Lead Consultant</span>
+      </div>
+      <div class="cs-tooltip">
+        <span class="cs-tt-company">Aquilent</span>
+        <span class="cs-tt-role">Architect / Lead Consultant</span>
+        <span class="cs-tt-years">Oct 2013 – Dec 2016</span>
+        <div class="cs-tt-tags">
+          <span class="cs-tt-tag">Informatica</span>
+          <span class="cs-tt-tag">Jenkins CI/CD</span>
+          <span class="cs-tt-tag">AWS</span>
+          <span class="cs-tt-tag">O365 Migration</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-item active" data-target="tl-bah" tabindex="0">
+      <div class="cs-dot-wrap"><div class="cs-dot"></div></div>
+      <div class="cs-label-block">
+        <span class="cs-year">2016</span>
+        <span class="cs-company">Booz Allen Hamilton</span>
+        <span class="cs-role-sm">Sr. Architect → Product Owner</span>
+        <span class="cs-now">Present</span>
+      </div>
+      <div class="cs-tooltip">
+        <span class="cs-tt-company">Booz Allen Hamilton</span>
+        <span class="cs-tt-role">Senior Software Architect &amp; Product Owner</span>
+        <span class="cs-tt-years">Dec 2016 – Present · 9+ yrs</span>
+        <div class="cs-tt-tags">
+          <span class="cs-tt-tag hot">Agentic AI</span>
+          <span class="cs-tt-tag hot">Palantir Foundry</span>
+          <span class="cs-tt-tag hot">Databricks</span>
+          <span class="cs-tt-tag hot">Claude Code</span>
+          <span class="cs-tt-tag">Product Roadmap</span>
+          <span class="cs-tt-tag">TCO Modeling</span>
+          <span class="cs-tt-tag">Azure AKS</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+(function(){
+  // add IDs to timeline items for scroll targeting
+  const idMap = {
+    'tl-bah': 'tl-bah', 'tl-aquilent2': 'tl-aquilent2', 'tl-ais': 'tl-ais',
+    'tl-fti': 'tl-fti', 'tl-aquilent1': 'tl-aquilent1', 'tl-emagination': 'tl-emagination',
+    'tl-supremesoft': 'tl-supremesoft', 'tl-usu': 'tl-usu'
+  };
+
+  // click → scroll to experience section + highlight
+  document.querySelectorAll('.cs-item').forEach(function(item) {
+    item.addEventListener('click', function() {
+      const target = this.dataset.target;
+
+      // force-reveal everything in experience section immediately
+      const expSection = document.getElementById('experience');
+      if (expSection) {
+        expSection.querySelectorAll('.reveal').forEach(function(el) {
+          el.classList.add('in');
+        });
+      }
+      // also reveal all other sections in case user hasn't scrolled there yet
+      document.querySelectorAll('.reveal').forEach(function(el) { el.classList.add('in'); });
+
+      // scroll to experience section
+      if (expSection) {
+        expSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      // highlight matching tl-item after scroll
+      setTimeout(function() {
+        document.querySelectorAll('.tl-item').forEach(function(ti) { ti.style.opacity = '0.3'; ti.style.transition = 'opacity 0.3s'; });
+        const match = document.getElementById(target);
+        if (match) {
+          match.style.opacity = '1';
+          match.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(function() {
+            document.querySelectorAll('.tl-item').forEach(function(ti) { ti.style.opacity = '1'; });
+          }, 2400);
+        }
+      }, 650);
+      // active state on strip
+      document.querySelectorAll('.cs-item').forEach(function(ci) { ci.classList.remove('active'); });
+      this.classList.add('active');
+    });
+    // keyboard support
+    item.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.click(); }
+    });
+  });
+
+  // drag to scroll
+  const wrap = document.getElementById('csWrap');
+  let isDown = false, startX, scrollLeft;
+  wrap.addEventListener('mousedown', function(e) {
+    isDown = true; wrap.classList.add('dragging');
+    startX = e.pageX - wrap.offsetLeft;
+    scrollLeft = wrap.scrollLeft;
+  });
+  wrap.addEventListener('mouseleave', function() { isDown = false; wrap.classList.remove('dragging'); });
+  wrap.addEventListener('mouseup', function() { isDown = false; wrap.classList.remove('dragging'); });
+  wrap.addEventListener('mousemove', function(e) {
+    if (!isDown) return;
+    e.preventDefault();
+    const x = e.pageX - wrap.offsetLeft;
+    wrap.scrollLeft = scrollLeft - (x - startX) * 1.4;
+  });
+
+  // auto-scroll to show BAH (rightmost) on load
+  setTimeout(function() {
+    wrap.scrollTo({ left: wrap.scrollWidth, behavior: 'smooth' });
+  }, 800);
+})();
+</script>
+</section>
+
+<section id="skills">
+  <div class="sec-label reveal"><span class="sec-num">01 /</span><span class="sec-txt">Expertise</span></div>
+  <h2 class="sec-title reveal">Core Skills &amp;<br/>Technologies</h2>
+  <p class="skills-intro reveal">Twenty years of full-stack enterprise ownership — from Agentic AI and Databricks lakehouse architecture to Kubernetes microservices, Palantir analytics, and multi-cloud delivery across Azure, AWS, and GCP.</p>
+  <div class="skills-grid">
+    <div class="sk-card reveal">
+      <span class="sk-n">01 — Cloud &amp; DevOps</span>
+      <h3>Cloud &amp; Infrastructure</h3>
+      <p>Production-grade cloud-native infrastructure across Azure, AWS, and GCP — containerized workloads on Kubernetes/AKS with fully automated CI/CD and platform-level security.</p>
+      <div class="sk-tags">
+        <span class="tag">Azure AKS</span><span class="tag">Kubernetes</span><span class="tag">Helm</span><span class="tag">AWS</span><span class="tag">GCP</span><span class="tag">cert-manager</span><span class="tag">Entra ID</span><span class="tag">Redis</span><span class="tag">Key Vault</span>
+      </div>
+    </div>
+    <div class="sk-card reveal d1">
+      <span class="sk-n">02 — Data &amp; AI</span>
+      <h3>Data &amp; AI Platforms</h3>
+      <p>Enterprise data intelligence — Databricks lakehouse pipelines, Palantir Foundry analytics, Agentic AI orchestration using Claude Code and Cursor, and Informatica-powered integration at scale.</p>
+      <div class="sk-tags">
+        <span class="tag">Databricks</span><span class="tag">Palantir Foundry</span><span class="tag">Agentic AI</span><span class="tag">Claude Code</span><span class="tag">Cursor</span><span class="tag">Informatica</span><span class="tag">Power BI</span><span class="tag">Oracle</span>
+      </div>
+    </div>
+    <div class="sk-card reveal d2">
+      <span class="sk-n">03 — Application</span>
+      <h3>Application Development</h3>
+      <p>Full-stack enterprise development from backend services to UI automation — with a bias toward maintainable, integration-friendly architecture across diverse runtime environments.</p>
+      <div class="sk-tags">
+        <span class="tag">C# / .NET</span><span class="tag">Node.js</span><span class="tag">React</span><span class="tag">REST APIs</span><span class="tag">OAuth 2.0</span><span class="tag">PowerShell</span><span class="tag">Web API</span>
+      </div>
+    </div>
+    <div class="sk-card reveal d3">
+      <span class="sk-n">04 — Automation</span>
+      <h3>Integration &amp; Automation</h3>
+      <p>End-to-end enterprise automation — workflow platforms, low-code solutions, and SharePoint/M365 ecosystems with deep integration architecture across heterogeneous systems.</p>
+      <div class="sk-tags">
+        <span class="tag">PowerApps</span><span class="tag">K2</span><span class="tag">Nintex</span><span class="tag">Integrify</span><span class="tag">SharePoint O365</span><span class="tag">OIDC</span><span class="tag">Jenkins</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="sec-label reveal"><span class="sec-num">02 /</span><span class="sec-txt">Career Timeline</span></div>
+  <h2 class="sec-title reveal">20 Years of<br/>Delivering at Scale</h2>
+  <div class="timeline reveal">
+
+    <div class="tl-item" id="tl-bah">
+      <div class="tl-org">Booz Allen Hamilton · Maryland</div>
+      <div class="tl-body">
+        <p>Evolved over nine years from lead architect to product owner — now owning the full lifecycle of enterprise finance and automation platforms. Lead quarterly planning cycles that align engineering capacity to organizational OKRs, build multi-horizon roadmaps with honest trade-off sequencing, and drive platform investment decisions through formal risk matrices and executive-ready TCO business cases.</p>
+        <p>Currently spearheading the organization's Agentic AI practice — building intelligent automation workflows using Claude Code, Cursor, Palantir Foundry, and Databricks, and institutionalizing AI-native development patterns from proof-of-concept through full production rollout.</p>
+      </div>
+      <div class="tl-tags">
+        <span class="tl-tag now">Agentic AI</span><span class="tl-tag now">Palantir Foundry</span><span class="tl-tag now">Databricks</span><span class="tl-tag now">Claude Code</span><span class="tl-tag now">Cursor</span><span class="tl-tag now">Product Roadmap</span><span class="tl-tag now">Quarterly Planning</span><span class="tl-tag now">TCO Modeling</span><span class="tl-tag">Azure AKS</span><span class="tl-tag">PowerApps</span><span class="tl-tag">Integrify</span>
+      </div>
+    </div>
+
+    <div class="tl-break">Foundation Years · Enterprise Architecture</div>
+
+    <div class="tl-item" id="tl-aquilent2">
+      <div class="tl-dot"></div>
+      <div class="tl-head"><span class="tl-role">Architect / Lead Consultant</span><span class="tl-year">Oct 2013 – Dec 2016 · 3 yrs</span></div>
+      <div class="tl-org">Aquilent · Laurel, MD</div>
+      <div class="tl-body"><p>Led enterprise systems integration across SharePoint, Oracle, and multi-source pipelines using Informatica. Designed CI/CD infrastructure with Jenkins, implemented SSO federation with ADFS and O365, and delivered AWS cloud architecture for large-scale government clients.</p></div>
+      <div class="tl-tags"><span class="tl-tag">Informatica</span><span class="tl-tag">Jenkins CI/CD</span><span class="tl-tag">AWS</span><span class="tl-tag">O365 Migration</span><span class="tl-tag">ADFS / SSO</span><span class="tl-tag">SharePoint</span></div>
+    </div>
+
+    <div class="tl-item" id="tl-ais">
+      <div class="tl-dot"></div>
+      <div class="tl-head"><span class="tl-role">Lead Software Development Engineer</span><span class="tl-year">Feb 2013 – Oct 2013 · 9 mos</span></div>
+      <div class="tl-org">AIS</div>
+      <div class="tl-body"><p>SharePoint technical lead across concurrent government engagements — sales support, estimation, architecture, and delivery. Built SharePoint 2013 custom solutions including claims providers and automated site collection frameworks.</p></div>
+      <div class="tl-tags"><span class="tl-tag">SharePoint 2013</span><span class="tl-tag">CSOM/JSOM</span><span class="tl-tag">AngularJS</span></div>
+    </div>
+
+    <div class="tl-item" id="tl-fti">
+      <div class="tl-dot"></div>
+      <div class="tl-head"><span class="tl-role">Intranet Architect</span><span class="tl-year">Jul 2012 – Feb 2013 · 8 mos</span></div>
+      <div class="tl-org">FTI Consulting · Annapolis, MD</div>
+      <div class="tl-body"><p>General architect on a multi-tenant SharePoint farm with enterprise disaster recovery across multiple data centers. Designed ADFS trust configurations, AvePoint Replicator topology, and Microsoft UAG integration.</p></div>
+      <div class="tl-tags"><span class="tl-tag">SharePoint 2010</span><span class="tl-tag">ADFS</span><span class="tl-tag">Disaster Recovery</span><span class="tl-tag">Multi-tenant</span></div>
+    </div>
+
+    <div class="tl-item" id="tl-aquilent1">
+      <div class="tl-dot"></div>
+      <div class="tl-head"><span class="tl-role">Technical Lead &amp; SharePoint Architect</span><span class="tl-year">Oct 2008 – Aug 2012 · 4 yrs</span></div>
+      <div class="tl-org">Aquilent · Laurel, MD</div>
+      <div class="tl-body"><p>Technical lead for SharePoint web implementations for government clients including CFTC. Delivered C#/.NET custom components, WCF Web Services, InfoPath forms, and jQuery/SP Client Object Model libraries.</p></div>
+      <div class="tl-tags"><span class="tl-tag">SharePoint</span><span class="tl-tag">C# / .NET</span><span class="tl-tag">WCF</span><span class="tl-tag">CFTC</span></div>
+    </div>
+
+    <div class="tl-break">Early Career · Engineering Roots</div>
+
+    <div class="tl-item" id="tl-emagination">
+      <div class="tl-dot"></div>
+      <div class="tl-head"><span class="tl-role">SharePoint Engineer &amp; Software Engineer II</span><span class="tl-year">Apr 2005 – Oct 2008 · 3.5 yrs</span></div>
+      <div class="tl-org">E.magination</div>
+      <div class="tl-body"><p>Architected MOSS 2007 internet portals for government and nonprofit clients including Maryland Dept. of Tourism (visitmaryland.org) and AARP — building the SharePoint platform foundation that defined a decade of subsequent work.</p></div>
+      <div class="tl-tags"><span class="tl-tag">MOSS 2007</span><span class="tl-tag">Government Portals</span><span class="tl-tag">AARP</span></div>
+    </div>
+
+    <div class="tl-item" id="tl-supremesoft">
+      <div class="tl-dot"></div>
+      <div class="tl-head"><span class="tl-role">.NET Consultant</span><span class="tl-year">Mar 2003 – Nov 2005 · 2.5 yrs</span></div>
+      <div class="tl-org">Supreme Soft Inc.</div>
+      <div class="tl-body"><p>Full-stack .NET consulting across enterprise clients — building the development foundation that underpins 20 years of platform delivery.</p></div>
+      <div class="tl-tags"><span class="tl-tag">.NET</span><span class="tl-tag">Enterprise Consulting</span></div>
+    </div>
+
+    <div class="tl-item" id="tl-usu">
+      <div class="tl-dot now"></div>
+      <div class="tl-head"><span class="tl-role">Research Assistant — AI &amp; Machine Learning</span><span class="tl-year">Jul 2002 – Oct 2003</span></div>
+      <div class="tl-org">Utah State University</div>
+      <div class="tl-body"><p>Master's thesis: predicting S&amp;P 500 time-series data using Reinforcement Learning — an early foray into applied AI that comes full circle in today's Agentic AI work at Booz Allen Hamilton.</p></div>
+      <div class="tl-tags"><span class="tl-tag now">Reinforcement Learning</span><span class="tl-tag now">AI / ML</span><span class="tl-tag">S&amp;P 500 Prediction</span><span class="tl-tag">Master's Research</span></div>
+    </div>
+
+  </div>
+</section>
+
+<section id="projects">
+  <div class="sec-label reveal"><span class="sec-num-lt">03 /</span><span class="sec-txt-lt">Selected Work</span></div>
+  <h2 class="sec-title-lt reveal">Key Projects</h2>
+  <div class="proj-grid">
+    <div class="proj-card reveal">
+      <div class="proj-num">01</div>
+      <span class="proj-badge">Cloud Migration</span>
+      <h3>Workflow Platform Migration to Azure AKS</h3>
+      <p>End-to-end migration of the Nutrient (Integrify) workflow platform to Azure Kubernetes Service — Helm charts, Entra ID/OIDC integration, Redis Data Protection, and cert-manager TLS automation.</p>
+      <div class="proj-tags"><span class="proj-tag">Azure AKS</span><span class="proj-tag">Helm</span><span class="proj-tag">Entra ID</span><span class="proj-tag">Redis</span><span class="proj-tag">cert-manager</span></div>
+    </div>
+    <div class="proj-card reveal d1">
+      <div class="proj-num">02</div>
+      <span class="proj-badge">Data &amp; AI</span>
+      <h3>Agentic AI &amp; Databricks Data Platform</h3>
+      <p>Architected an enterprise data intelligence platform combining Databricks lakehouse pipelines with Agentic AI orchestration and Palantir Foundry analytics — enabling autonomous decision-support workflows.</p>
+      <div class="proj-tags"><span class="proj-tag">Databricks</span><span class="proj-tag">Agentic AI</span><span class="proj-tag">Palantir Foundry</span><span class="proj-tag">Claude Code</span></div>
+    </div>
+    <div class="proj-card reveal d2">
+      <div class="proj-num">03</div>
+      <span class="proj-badge">Platform Evaluation</span>
+      <h3>OutSystems ODC vs. Nutrient Analysis</h3>
+      <p>Management-ready comparative evaluation with hybrid architecture recommendation — formal risk matrix, TCO modeling, and build-versus-buy analysis presented to executive leadership.</p>
+      <div class="proj-tags"><span class="proj-tag">OutSystems ODC</span><span class="proj-tag">Architecture</span><span class="proj-tag">TCO Analysis</span><span class="proj-tag">Risk Matrix</span></div>
+    </div>
+    <div class="proj-card reveal d3">
+      <div class="proj-num">04</div>
+      <span class="proj-badge">Finance Systems</span>
+      <h3>Enterprise Finance Platform &amp; Automation</h3>
+      <p>Product ownership of Deltek Costpoint-integrated finance systems — fiscal year automation, journal entry processing, Power BI reporting pipelines, and invoice automation in C#.</p>
+      <div class="proj-tags"><span class="proj-tag">Costpoint</span><span class="proj-tag">Oracle</span><span class="proj-tag">SQL Server</span><span class="proj-tag">Power BI</span><span class="proj-tag">C#</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="sec-label reveal"><span class="sec-num">04 /</span><span class="sec-txt">About</span></div>
+  <h2 class="sec-title reveal">Philosophy &amp;<br/>Approach</h2>
+  <div class="about-grid">
+    <div class="about-body reveal">
+      <p>I've spent 20 years in rooms where the requirements don't exist yet. Not because no one thought to write them — but because the problem itself was still being defined. That's where I do my best work.</p>
+      <p>My career started in enterprise architecture, and over two decades it evolved into something harder to label but more valuable in practice: the ability to take an ambiguous business challenge, build consensus around what success looks like, define a product roadmap that engineering can execute and leadership can fund, and then see it through to production.</p>
+      <p>Planning is where I invest heavily. I run quarterly planning cycles that connect engineering capacity to business outcomes — not just feature lists. I build multi-horizon roadmaps that are honest about sequencing and trade-offs, because <strong>a roadmap that promises everything is a roadmap no one trusts.</strong></p>
+      <p>My recent work sits at the frontier of where enterprise product value is being created — <strong>Agentic AI systems</strong> that reduce human-in-the-loop overhead, <strong>Databricks and Palantir Foundry</strong> platforms that turn operational data into intelligence products, and <strong>Kubernetes-native migrations</strong> where success means the organization can move faster because of what we built.</p>
+      <p>What I've learned through all of it is that the best product leaders aren't the ones who know the most. They're the ones who ask the right questions early, build trust across engineering and the business, and make the hard prioritization calls without losing the room.</p>
+    </div>
+    <div class="pillars reveal d2">
+      <div class="pillar">
+        <h4>Leading from Ambiguity</h4>
+        <p>Defining clear goals and delivering production outcomes from underspecified, high-stakes problem spaces — where most teams stall.</p>
+      </div>
+      <div class="pillar">
+        <h4>Roadmap &amp; Quarterly Planning</h4>
+        <p>Multi-horizon roadmaps sequenced around business value, with quarterly planning cycles that align engineering capacity to OKRs.</p>
+      </div>
+      <div class="pillar">
+        <h4>Product Cost &amp; TCO Analysis</h4>
+        <p>Every major platform decision backed by a costed business case — build vs. buy, vendor selection, migration sizing, ROI framing.</p>
+      </div>
+      <div class="pillar">
+        <h4>Cross-Functional Trust</h4>
+        <p>Equally fluent in a sprint retrospective and a CFO briefing — the connective tissue between what engineering builds and what the business needs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-grid">
+    <div class="reveal">
+      <div class="sec-label"><span class="sec-num-lt">05 /</span><span class="sec-txt-lt">Contact</span></div>
+      <h2 class="sec-title-lt">Let's Work<br/>Together</h2>
+      <p>Available for Senior Product Owner, Product Lead, Director of Product, and Enterprise Architecture roles — particularly in data, AI, and enterprise platform spaces.</p>
+      <div class="c-links">
+        <a href="/cdn-cgi/l/email-protection#dba8aeb6b2aff5a9baacbaaf9bbcb6bab2b7f5b8b4b6" class="c-link"><span class="c-icon">@</span> <span class="__cf_email__" data-cfemail="a4d7d1c9cdd08ad6c5d3c5d0e4c3c9c5cdc88ac7cbc9">[email&#160;protected]</span></a>
+        <a href="https://linkedin.com/in/sumitrawat" class="c-link"><span class="c-icon">in</span> linkedin.com/in/sumitrawat</a>
+        <a href="https://github.com/sumitrawat" class="c-link"><span class="c-icon">&gt;_</span> github.com/sumitrawat</a>
+      </div>
+    </div>
+    <div class="reveal d2">
+      <div class="avail-row"><div class="avail-dot"></div>Currently open to opportunities</div>
+      <div class="c-role-title">Senior Product Owner &amp;<br/>Enterprise Architect</div>
+      <div class="c-facts">
+        <div><span class="c-fact-label">Location</span><div class="c-fact-val">Columbia / Fort Meade Area · Maryland</div></div>
+        <div><span class="c-fact-label">Current Company</span><div class="c-fact-val">Booz Allen Hamilton · 9+ Years</div></div>
+        <div><span class="c-fact-label">Focus Areas</span><div class="c-fact-val">Agentic AI · Databricks · Palantir · Kubernetes</div></div>
+        <div><span class="c-fact-label">Experience</span><div class="c-fact-val">20+ Years Enterprise Platforms</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="f-logo">Sumit Rawat</span>
+  <span>Senior Product Owner &amp; Enterprise Architect · Maryland</span>
+  <span>© 2026</span>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+<script>
+  // Reveal all elements already in or near viewport
+  function revealVisible() {
+    document.querySelectorAll('.reveal').forEach(function(el) {
+      var rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight + 60 && rect.bottom > 0) {
+        el.classList.add('in');
+      }
+    });
+  }
+
+  // IntersectionObserver as primary trigger
+  var io = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.04, rootMargin: '0px 0px -20px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(function(el) { io.observe(el); });
+
+  // Fallback: also run on scroll and on page load
+  revealVisible();
+  window.addEventListener('scroll', revealVisib
